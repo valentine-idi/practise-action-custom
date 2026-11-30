@@ -12,6 +12,9 @@ inputs:
   source:
     description: "The source directory or file to deploy to the S3 bucket."
     required: true
+outputs:
+  website-url:
+    description: "The URL of the deployed website."
 
 runs:
   using: "node24"

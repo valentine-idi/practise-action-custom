@@ -12,7 +12,11 @@ function run() {
     // Upload files to S3 using the AWS CLI
     exec.exec(`aws s3 sync ${source} s3://${bucketName} --region ${region}`);
 
-    core.notice("Deploying to S3...");
+    //Log website url
+    const websiteUrl = `http://${bucketName}.s3-website-${region}.amazonaws.com`;
+    core.setOutput("website-url", websiteUrl);
+
+    core.notice(`Deployed to ${websiteUrl}`);
   } catch (err) {
     core.setFailed(err.message);
   }
