@@ -1,6 +1,18 @@
 name: Deploy to s3
 description: Deploy files to an S3 bucket using the AWS CLI.
 
+inputs:
+  bucket:
+    description: "The name of the S3 bucket to deploy to."
+    required: true
+  region:
+    description: "The AWS region where the S3 bucket is located."
+    required: false
+    default: "us-east-1"
+  source:
+    description: "The source directory or file to deploy to the S3 bucket."
+    required: true
+
 runs:
   using: "node24"
   main: "index.js"
